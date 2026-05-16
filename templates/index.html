@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    />
+
+    <title>PhishScope</title>
+
+    <!-- Inter Font -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    />
+
+    <!-- CSS -->
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    />
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+
+<body>
+
+    <!-- ======================
+         NAVBAR
+    ======================= -->
+
+    <nav class="navbar">
+
+        <div class="logo">
+            <i data-lucide="shield"></i>
+            <span>PhishScope</span>
+        </div>
+
+        <button onclick="scrollToDetector()">
+            Analyze Email
+        </button>
+
+    </nav>
+
+    <!-- ======================
+         HERO SECTION
+    ======================= -->
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="badge">
+                AI-Powered Threat Detection
+            </span>
+
+            <h1>
+                Detect Phishing Emails
+                Instantly
+            </h1>
+
+            <p>
+                Analyze suspicious emails using
+                machine learning, URL inspection,
+                phishing keyword detection,
+                and behavioral indicators.
+            </p>
+
+            <button
+                class="hero-btn"
+                onclick="scrollToDetector()"
+            >
+                Analyze an Email
+            </button>
+
+            <div class="stats">
+
+                <div class="stat-card">
+                    <h2>3</h2>
+                    <span>Models</span>
+                </div>
+
+                <div class="stat-card">
+                    <h2>3</h2>
+                    <span>Models Compared</span>
+                </div>
+
+                <div class="stat-card">
+                    <h2>13</h2>
+                    <span>Features</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ======================
+         DETECTOR SECTION
+    ======================= -->
+
+    <section
+        id="detector"
+        class="detector-section"
+    >
+
+        <div class="glass-card">
+
+            <span class="section-badge">
+                Threat Detection
+            </span>
+
+            <h2>
+                Email Threat Analyzer
+            </h2>
+
+            <p class="section-text">
+                Paste suspicious email content
+                and let PhishScope analyze
+                phishing indicators,
+                malicious URLs,
+                suspicious domains,
+                and behavioral patterns.
+            </p>
+
+            <textarea
+                id="emailInput"
+                placeholder="Paste suspicious email content here..."
+            ></textarea>
+
+            <button
+                id="analyzeBtn"
+            >
+                Analyze Email
+            </button>
+
+        </div>
+
+    </section>
+
+    <!-- ======================
+         RESULT CONTAINER
+    ======================= -->
+
+    <section class="detector-section">
+
+        <div
+            id="resultContainer"
+            class="glass-card"
+            style="display:none;"
+        >
+        </div>
+
+    </section>
+
+    <!-- JS -->
+    <script
+        src="{{ url_for('static', filename='app.js') }}"
+    ></script>
+
+    <!-- Icons + Smooth Scroll -->
+    <script>
+
+        lucide.createIcons();
+
+        function scrollToDetector(){
+            document
+                .getElementById("detector")
+                .scrollIntoView({
+                    behavior:"smooth"
+                });
+        }
+
+    </script>
+
+</body>
+</html>
